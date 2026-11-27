@@ -1,0 +1,68 @@
+name: Sahtekar Kim 3D APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Java kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Android SDK kur
+        uses: android-actions/setup-android@v3
+
+      - name: HTML dosyalarını hazırla
+        run: |
+          mkdir -p www
+          cp index.html Sahtekar_Futbol.html logo.png www/
+
+      - name: Capacitor ayarlarını oluştur
+        run: |
+          cat > package.json <<'EOF'
+          {
+            "name": "sahtekar-kim-3d",
+            "version": "1.0.0",
+            "private": true
+          }
+          EOF
+
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.izohips.sahtekarkim",
+            "appName": "Sahtekâr Kim 3D",
+            "webDir": "www"
+          }
+          EOF
+
+      - name: Capacitor kur
+        run: |
+          npm install @capacitor/core@6 @capacitor/android@6
+          npm install --save-dev @capacitor/cli@6
+          npx cap add android
+          npx cap sync android
+
+      - name: APK oluştur
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK dosyasını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sahtekar-Kim-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
