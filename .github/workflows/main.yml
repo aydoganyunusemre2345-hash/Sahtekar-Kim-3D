@@ -30,7 +30,7 @@ jobs:
           mkdir -p www
           cp index.html Sahtekar_Futbol.html logo.png www/
 
-      - name: Capacitor ayarlarını oluştur
+      - name: Capacitor yapılandırmasını oluştur
         run: |
           cat > package.json <<'EOF'
           {
@@ -43,7 +43,7 @@ jobs:
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.izohips.sahtekarkim",
-            "appName": "Sahtekâr Kim 3D",
+            "appName": "Sahtekar Kim 3D",
             "webDir": "www"
           }
           EOF
